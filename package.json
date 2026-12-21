@@ -1,0 +1,14 @@
+{
+  "name": "nihongo-dojo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node start.mjs",
+    "dev": "node --no-warnings --watch server.mjs",
+    "test": "node --no-warnings --test tests/persistence.test.mjs tests/content.test.mjs tests/round.test.mjs",
+    "validate": "node --no-warnings --test tests/content.test.mjs",
+    "backup": "node -e \"fetch('http://127.0.0.1:4173/api/backup',{method:'POST',headers:{'content-type':'application/json'},body:'{}'}).then(r=>r.json()).then(console.log)\""
+  }
+}
