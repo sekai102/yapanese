@@ -10,7 +10,7 @@
 - Voice picker in Settings (choose any installed Japanese voice, speed slider 0.5x to 1.2x, default 0.85x; saved in the database).
 - Words per round setting (5 to 100, on Home and in Settings). Round builder `pickRound` puts most-overdue cards first, adds new cards (at most half the round), and never repeats a card within a round (unit-tested in `tests/round.test.mjs`).
 - Writing pad on each new-character screen (free drawing only, no stroke checking).
-- UI: calm theme (warm paper / soft charcoal, sage accent, no decoration, reduced-motion; 2026-12-26), single-column home (goal ring, streak, XP, kana of the day), hiragana chart, review drills (recognition + listening), 合格 stamp, settings.
+- UI: calm theme (warm paper / soft charcoal, sage accent, no decoration, reduced-motion; 2026-12-26), dashboard home (stats, mastery per group, grammar, 7-day forecast, kana of the day), multi-column pages, round panel in drills and quizzes, hiragana chart, review drills (recognition + listening), 合格 stamp, settings.
 
 ## Fallbacks taken (no network in build environment, so `npm install` was impossible)
 - No React/Vite/Fastify/Tailwind/Zod/Playwright/ts-fsrs: used plain HTML/JS + Node built-ins (`node:sqlite`, `node:http`, `node:test`).
