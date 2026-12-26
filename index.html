@@ -5,55 +5,57 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nihongo Dojo</title>
 <style>
-:root{--bg:#F7F2E8;--fg:#14121A;--card:rgba(255,255,255,.7);--line:rgba(20,18,26,.14);--shu:#D63A22;--saku:#F6A8C0;--ai:#2B3A67;--mat:#3f7a45;--kin:#E0B341;--mut:#5c5866}
-@media(prefers-color-scheme:dark){:root{--bg:#14121A;--fg:#F7F2E8;--card:rgba(255,255,255,.07);--line:rgba(247,242,232,.18);--mat:#7BAE7F;--mut:#b9b4c2;--ai:#9db0e8}}
+:root{color-scheme:light dark;--bg:#F4F1EA;--fg:#33312C;--card:#FBF9F4;--line:#E2DDD1;--mut:#6A665D;--accent:#4A6B57;--on:#FBF9F4;--bad:#A4503F;--mat:#4A6B57;--kin:#B08D3E;--ai:#46607F}
+@media(prefers-color-scheme:dark){:root{--bg:#1D1F1C;--fg:#DDD9CE;--card:#252723;--line:#3A3D36;--mut:#A6A297;--accent:#9DBDA6;--on:#17221B;--bad:#D99584;--mat:#9DBDA6;--kin:#CDB06C;--ai:#A3B8D6}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;grid-template-columns:190px 1fr;color:var(--fg);font:16px/1.5 "Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
-  background:radial-gradient(circle at 15% 10%,rgba(246,168,192,.35),transparent 40%),radial-gradient(circle at 90% 90%,rgba(43,58,103,.25),transparent 45%),var(--bg)}
-h1,h2,h3{font-family:"Zen Maru Gothic","Noto Sans JP",system-ui,sans-serif;margin:.2em 0}
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:180px 1fr;background:var(--bg);color:var(--fg);font:16px/1.7 "Noto Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+h1,h2,h3{font-weight:600;line-height:1.35;margin:.2em 0 .5em}main>h2{margin-top:24px}h1{font-size:1.6rem}h2{font-size:1.2rem}h3{font-size:1rem}
 .jp{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
-nav{padding:20px 12px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh}
-nav b{font:700 20px "Zen Maru Gothic",sans-serif;padding:0 10px 14px;color:var(--shu)}
-button{font:inherit;cursor:pointer;color:inherit}
-nav button{background:none;border:0;text-align:left;padding:10px 12px;border-radius:12px;display:flex;gap:10px}
-nav button:hover,nav button[aria-current]{background:var(--card);outline:1px solid var(--line)}
-nav button[aria-current]{color:var(--shu);font-weight:700}
+nav{padding:24px 12px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh}
+nav b{font-size:1.1rem;padding:0 12px 16px}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}
+select,input[type=number]{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+input[type=range]{accent-color:var(--accent);vertical-align:middle}
+nav button{background:none;border:0;text-align:left;padding:8px 12px;min-height:44px;border-radius:10px;display:flex;gap:10px;align-items:center;color:var(--mut)}
+nav button span{width:1.4em;text-align:center}
+nav button:hover,nav button[aria-current]{background:var(--card);color:var(--fg)}
+nav button[aria-current]{color:var(--accent);font-weight:700}
 :focus-visible{outline:3px solid var(--ai);outline-offset:2px}
-main{padding:28px;max-width:980px;width:100%;position:relative;z-index:1}
-.card{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:20px;padding:20px}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.big{font-size:2.2rem;font-weight:700;font-family:"Zen Maru Gothic",sans-serif}
+main{padding:40px 24px;max-width:720px;width:100%;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.big{font-size:1.8rem;font-weight:600}
 .mut{color:var(--mut)}
-.btn{background:var(--shu);color:#fff;border:0;border-radius:999px;padding:12px 24px;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.2)}
-.btn.alt{background:var(--card);color:var(--fg);border:1px solid var(--line);box-shadow:none}
-.hero{font-size:min(30vw,9rem);line-height:1.1;text-align:center;margin:.1em 0}
-.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.tile{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 4px;text-align:center;border-bottom:4px solid var(--line)}
-.tile .jp{font-size:2rem;display:block}.tile small{color:var(--mut)}
+#msg{position:fixed;bottom:16px;right:16px;margin:0;z-index:4}
+#msg:not(:empty){background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.85rem;max-width:min(360px,calc(100vw - 32px))}
+.btn{background:var(--accent);color:var(--on);border:1px solid transparent;border-radius:10px;padding:8px 20px;min-height:44px;font-weight:600;transition:filter .2s}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn svg{display:block;margin:auto}
+.hero{font-size:min(30vw,9rem);line-height:1.2;text-align:center;margin:.1em 0}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tile{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 4px;text-align:center;border-bottom:3px solid var(--line)}
+.tile .jp{font-size:1.9rem;display:block}.tile small{color:var(--mut)}
 .tile.l{border-bottom-color:var(--kin)}.tile.m{border-bottom-color:var(--mat)}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-.opt{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;font-size:1.5rem;font-weight:700}
-.opt:hover:not(:disabled){border-color:var(--ai)}
-.opt.ok{border-color:var(--mat);background:rgba(123,174,127,.3)}.opt.no{border-color:var(--shu);background:rgba(214,58,34,.2)}
-.dbox{aspect-ratio:1;background-color:var(--card);border:2px solid var(--line);border-radius:16px;touch-action:none;cursor:crosshair;
+.opt{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:16px;min-height:44px;font-size:1.4rem}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt.ok{border-color:var(--mat);box-shadow:inset 0 0 0 2px var(--mat)}.opt.no{border-color:var(--bad);border-style:dashed}
+.dbox{aspect-ratio:1;background-color:var(--card);border:2px solid var(--line);border-radius:12px;touch-action:none;cursor:crosshair;
   background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-size:100% 1px,1px 100%;background-position:center;background-repeat:no-repeat}
-.dbox.ok{border-color:var(--mat)}.dbox.no{border-color:var(--shu)}
-.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--shu);transition:width .3s}
-.stamp{display:inline-block;font:700 3rem "Noto Serif JP",serif;color:var(--shu);border:5px solid var(--shu);border-radius:12px;padding:6px 16px;transform:rotate(-8deg);animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
-@keyframes stamp{from{transform:rotate(-20deg) scale(3);opacity:0}to{transform:rotate(-8deg) scale(1);opacity:1}}
-.petal{position:fixed;top:-20px;width:12px;height:16px;background:var(--saku);border-radius:80% 0 80% 0;opacity:.6;animation:fall linear infinite;pointer-events:none;z-index:0}
-@keyframes fall{to{transform:translate(80px,110vh) rotate(540deg)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
-@media(max-width:700px){body{grid-template-columns:1fr;padding-bottom:64px}
-  nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;justify-content:space-around;background:var(--bg);border:0;border-top:1px solid var(--line);padding:6px;z-index:5}
-  nav b{display:none}nav button{flex-direction:column;align-items:center;padding:6px 4px;font-size:.75rem;gap:0}main{padding:16px}}
+.dbox.ok{border-color:var(--mat)}.dbox.no{border-color:var(--bad)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.stamp{display:inline-block;font:700 2.5rem "Noto Serif JP",serif;color:var(--bad);border:3px solid var(--bad);border-radius:10px;padding:4px 14px;transform:rotate(-6deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:700px){body{grid-template-columns:1fr;padding-bottom:72px}
+  nav{position:fixed;bottom:0;left:0;right:0;top:auto;height:auto;flex-direction:row;justify-content:space-around;background:var(--card);border:0;border-top:1px solid var(--line);padding:4px;z-index:5}
+  #msg{bottom:auto;top:8px}nav b{display:none}nav button{flex-direction:column;justify-content:center;padding:4px 2px;font-size:.75rem;gap:0;min-width:44px}main{padding:20px 16px}.card{padding:18px}}
 </style>
 </head>
 <body>
 <nav aria-label="Main"></nav>
 <main id="app" tabindex="-1"></main>
-<p id="msg" role="status" class="mut" style="position:fixed;bottom:70px;right:16px;margin:0"></p>
+<p id="msg" role="status" class="mut"></p>
 <script>
 const H='あ a い i う u え e お o か ka き ki く ku け ke こ ko さ sa し shi す su せ se そ so た ta ち chi つ tsu て te と to な na に ni ぬ nu ね ne の no は ha ひ hi ふ fu へ he ほ ho ま ma み mi む mu め me も mo や ya ゆ yu よ yo ら ra り ri る ru れ re ろ ro わ wa を wo ん n'
 ;
@@ -65,9 +67,10 @@ const YO=pairs('きゃ kya きゅ kyu きょ kyo しゃ sha しゅ shu しょ sh
 const KANA=[['basic',pairs(H)],['dakuten',DK],['yoon',YO]].flatMap(([t,l])=>['hira','kata'].flatMap(s=>l.map(c=>({k:s=='hira'?c.k:kata(c.k),r:c.r,s,t,g:s+'-'+t}))));
 let ALL=KANA,SETS=[],LESSONS=[],G=null;
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const SPK='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
 const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
 const hs=c=>c.k.length>2?'font-size:min(16vw,4.5rem)':'';
-const bars=(v,l)=>{const m=Math.max(1,...v);return`<div style="display:flex;gap:8px;align-items:flex-end;height:130px">`+v.map((x,i)=>`<div style="flex:1;text-align:center"><div style="height:${x/m*80}px;min-height:2px;background:var(--shu);border-radius:6px 6px 0 0"></div><small>${x}</small><br><small class="mut">${l[i]}</small></div>`).join('')+'</div>'};
+const bars=(v,l)=>{const m=Math.max(1,...v);return`<div style="display:flex;gap:8px;align-items:flex-end;height:130px">`+v.map((x,i)=>`<div style="flex:1;text-align:center"><div style="height:${x/m*80}px;min-height:2px;background:var(--accent);border-radius:4px 6px 0 0"></div><small>${x}</small><br><small class="mut">${l[i]}</small></div>`).join('')+'</div>'};
 const uniq=a=>[...new Map(a.map(c=>[c.k,c])).values()];
 function pickRound(all,srs,pooled,n,now){
   const due=uniq(all.filter(c=>srs[c.k]&&srs[c.k].due<=now)).sort((a,b)=>srs[a.k].due-srs[b.k].due).slice(0,n);
@@ -91,6 +94,8 @@ const Q=()=>JSON.parse(localStorage.q||'[]');
 async function flush(){for(const e of Q()){try{await api('review',{b:e});localStorage.q=JSON.stringify(Q().filter(x=>x.uuid!==e.uuid))}catch{return}}}
 setInterval(flush,5000);
 
+// the notice clears itself so it never stays over content
+new MutationObserver((_,o)=>{clearTimeout(o.t);o.t=setTimeout(()=>$('#msg').textContent='',5000)}).observe(document.getElementById('msg'),{childList:true});
 const jaVoices=()=>'speechSynthesis' in window?speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase().startsWith('ja')):[];
 function say(t){
   const msg=$('#msg');msg.textContent='';
@@ -110,51 +115,49 @@ const stats=()=>{
 };
 
 function nav(){
-  $('nav').innerHTML='<b>日本語 Dojo</b>'+[['home','Home','🏠'],['chart','Kana','あ'],['vocab','Vocab','📚'],['grammar','Grammar','文'],['review','Review','🔁'],['progress','Stats','📊'],['settings','Settings','⚙️']]
+  $('nav').innerHTML='<b>日本語 Dojo</b>'+[['home','Home','家'],['chart','Kana','あ'],['vocab','Vocab','語'],['grammar','Grammar','文'],['review','Review','復'],['progress','Stats','績'],['settings','Settings','設']]
     .map(([v,l,i])=>`<button data-v="${v}" ${S.view==v?'aria-current="page"':''}><span aria-hidden="true">${i}</span>${l}</button>`).join('');
 }
 $('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
-function go(v){commit();S.view=v;nav();R=null;G=null;V[v]();$('#app').focus({preventScroll:true})}
+function go(v){commit();$('#msg').textContent='';S.view=v;nav();R=null;G=null;V[v]();$('#app').focus({preventScroll:true})}
 
 const V={
 home(){
   const s=stats(),C=2*Math.PI*44,P=pool(),k=P[new Date().getDate()%P.length];
-  $('#app').innerHTML=`<h1>Welcome back 👋</h1><p class="mut">Level ${s.level} · ${S.xp} XP · Stage 1: Kana</p>
-  <div class="grid">
-   <div class="card" style="text-align:center"><svg width="120" height="120" viewBox="0 0 100 100" role="img" aria-label="${s.todayN} of ${s.goal} reviews today">
-     <circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="9"/>
-     <circle cx="50" cy="50" r="44" fill="none" stroke="var(--shu)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,s.todayN/s.goal))}" transform="rotate(-90 50 50)"/>
-     <text x="50" y="56" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${s.todayN}/${s.goal}</text></svg><div class="mut">Today's goal</div></div>
-   <div class="card"><div class="big">🔥 ${s.streak}</div><div class="mut">day streak</div><hr style="border:0;border-top:1px solid var(--line)"><b>${s.due}</b> due · <b>${s.fresh}</b> new · <b>${s.mastered}</b> mastered</div>
-   <div class="card" style="text-align:center"><div class="mut">Kana of the day</div><div class="jp big" lang="ja" style="font-size:4rem">${k.k}</div><button class="btn alt" onclick="say('${k.k}')">🔊 ${k.r}</button></div>
-  </div><p><button class="btn" onclick="go('review')">${Object.keys(S.srs).length?'Continue learning':'Start with あ'} →</button> ${roundSel()}</p>
-  <p class="mut">Learning a language also needs real conversation: book a tutor or exchange partner and note it in your week.</p>`;
+  $('#app').innerHTML=`<h1>Welcome back</h1><p class="mut">Level ${s.level} · ${S.xp} XP · ${s.streak} day streak</p>
+  <div class="card" style="text-align:center"><svg width="140" height="140" viewBox="0 0 100 100" role="img" aria-label="${s.todayN} of ${s.goal} reviews today">
+     <circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="6"/>
+     <circle cx="50" cy="50" r="44" fill="none" stroke="var(--accent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,s.todayN/s.goal))}" transform="rotate(-90 50 50)"/>
+     <text x="50" y="57" text-anchor="middle" font-size="20" font-weight="600" fill="currentColor">${s.todayN}/${s.goal}</text></svg>
+   <p class="mut">${s.due} due · ${s.fresh} new · ${s.mastered} mastered</p>
+   <p><button class="btn" onclick="go('review')">${Object.keys(S.srs).length?'Continue learning':'Start with あ'} →</button></p><div class="mut">${roundSel()}</div></div>
+  <div class="card" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px"><div><div class="mut">Kana of the day</div><div class="jp" lang="ja" style="font-size:2.5rem">${k.k}</div></div><button class="btn alt" style="display:flex;gap:8px;align-items:center" onclick="say('${k.k}')">${SPK} ${k.r}</button></div>`;
 },
 chart(){
   const on=S.settings.sets||['hira-basic'];
   $('#app').innerHTML=`<h1>Kana</h1><p class="mut">Tap a tile to hear it. Gold = learning, green = mastered. Add a group to start reviewing it.</p>`+
-   GROUPS.map(([g,n])=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:22px 0 10px"><h2>${n}</h2><button class="btn alt" onclick="toggleSet('${g}')" aria-pressed="${on.includes(g)}">${on.includes(g)?'✓ In my reviews':'+ Add to my reviews'}</button></div><div class="tiles">`+
+   GROUPS.map(([g,n])=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 10px"><h2>${n}</h2><button class="btn alt" onclick="toggleSet('${g}')" aria-pressed="${on.includes(g)}">${on.includes(g)?'✓ In my reviews':'+ Add to my reviews'}</button></div><div class="tiles">`+
     KANA.filter(c=>c.g==g).map(c=>{const s=S.srs[c.k];return`<button class="tile ${s?(s.box>=4?'m':'l'):''}" onclick="say('${c.k}')" aria-label="${c.r}"><span class="jp" lang="ja">${c.k}</span><small>${c.r}</small></button>`}).join('')+'</div>').join('');
 },
 review(){
   const cards=pickRound(ALL,S.srs,pool(),roundSize(),Date.now());
-  if(!cards.length)return $('#app').innerHTML=`<div class="card"><h2>All caught up 🎉</h2><p class="mut">Nothing is due right now. Your next cards will appear automatically.</p>
+  if(!cards.length)return $('#app').innerHTML=`<div class="card"><h2>All caught up</h2><p class="mut">Nothing is due right now. Your next cards will appear automatically.</p>
     <button class="btn alt" onclick="startReview(true)">Practice anyway (not scheduled)</button></div>`;
   startReview(false,cards);
 },
 grammar(){
   $('#app').innerHTML=`<h1>Grammar</h1><p class="mut">Pass each quiz with 80% or more to unlock the next lesson. Already know it? Use Test out.</p>`+(LESSONS.length?LESSONS.map((l,i)=>{
    const p=S.lessons[l.id],done=p&&p.status=='completed',open=i==0||(S.lessons[LESSONS[i-1].id]||{}).status=='completed';
-   return`<div class="card" style="margin:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>${i+1}. ${esc(l.title)}</b><div class="mut">${done?`✓ Completed · best ${p.score}%`:open?'Ready to learn':'🔒 Locked'}</div></div>
+   return`<div class="card" style="margin:12px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>${i+1}. ${esc(l.title)}</b><div class="mut">${done?`✓ Completed · best ${p.score}%`:open?'Ready to learn':'Locked'}</div></div>
     ${open||done?`<button class="btn" onclick="openLesson(${i})">${done?'Review':'Start'}</button>`:`<button class="btn alt" onclick="startQuiz(${i})">Test out</button>`}</div>`}).join(''):'<div class="card">No grammar files found in <code>content/grammar</code>.</div>');
 },
 vocab(){
   const on=S.settings.sets||['hira-basic'];
-  $('#app').innerHTML=`<h1>Vocabulary</h1><p class="mut">Starter words in kana (kanji arrive with the reading phase). Tap 🔊 to hear one.</p>`+(SETS.length?SETS.map(f=>{
+  $('#app').innerHTML=`<h1>Vocabulary</h1><p class="mut">Starter words in kana (kanji arrive with the reading phase). Tap the speaker to hear one.</p>`+(SETS.length?SETS.map(f=>{
    const g='vocab-'+f.level.toLowerCase(),i1=on.includes(g),themes=[...new Set(f.words.map(w=>w.theme))];
-   return`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin:22px 0 10px"><h2>${f.title}</h2><button class="btn alt" onclick="toggleSet('${g}')" aria-pressed="${i1}">${i1?'✓ In my reviews':'+ Add to my reviews'}</button></div>`+
+   return`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:28px 0 10px"><h2>${f.title}</h2><button class="btn alt" onclick="toggleSet('${g}')" aria-pressed="${i1}">${i1?'✓ In my reviews':'+ Add to my reviews'}</button></div>`+
    themes.map(t=>`<h3 class="mut" style="text-transform:capitalize">${t}</h3><div class="grid">`+f.words.filter(w=>w.theme==t).map(w=>{const s=S.srs[w.k];
-    return`<div class="card" style="padding:12px;display:flex;align-items:center;gap:10px;border-bottom:4px solid ${s?(s.box>=4?'var(--mat)':'var(--kin)'):'var(--line)'}"><button class="btn alt" style="padding:6px 10px" onclick="say('${w.k}')" aria-label="Hear ${w.ro}">🔊</button><div><div class="jp" lang="ja" style="font-size:1.4rem">${w.k}</div><small class="mut">${w.ro} · ${w.r}</small></div></div>`}).join('')+'</div>').join('')}).join(''):'<div class="card">No vocabulary files found in <code>content/vocab</code>.</div>');
+    return`<div class="card" style="padding:12px;display:flex;align-items:center;gap:10px;border-bottom:3px solid ${s?(s.box>=4?'var(--mat)':'var(--kin)'):'var(--line)'}"><button class="btn alt" style="padding:8px 10px" onclick="say('${w.k}')" aria-label="Hear ${w.ro}">${SPK}</button><div><div class="jp" lang="ja" style="font-size:1.4rem">${w.k}</div><small class="mut">${w.ro} · ${w.r}</small></div></div>`}).join('')+'</div>').join('')}).join(''):'<div class="card">No vocabulary files found in <code>content/vocab</code>.</div>');
 },
 async progress(){
   const s=stats(),total=S.days.reduce((a,d)=>a+d.reviews,0),sod=new Date().setHours(0,0,0,0);
@@ -172,7 +175,7 @@ settings(){
   <div class="card" style="margin-top:16px"><h2>Voice</h2>
    <p><label>Japanese voice <select id="voice" style="font:inherit;max-width:100%"></select></label></p>
    <p><label>Speed <input id="rate" type="range" min="0.5" max="1.2" step="0.05" value="${+S.settings.rate||0.85}"> <span id="rv"></span></label></p>
-   <button class="btn alt" id="vt">🔊 Test voice</button>
+   <button class="btn alt" id="vt">Test voice</button>
    <p class="mut">Clearest voices: in Edge pick one marked "Natural" or "Online" (for example Nanami); in Chrome pick "Google 日本語"; on Mac or iPhone try Kyoko or O-ren. Slower speed is easier to tell sounds apart.</p></div>
   <div class="card" style="margin-top:16px"><h2>Your progress</h2><p class="mut">Stored in <code>data/nihongo.db</code> on this computer and backed up daily.</p>
    <a class="btn alt" href="/api/export" download style="text-decoration:none;display:inline-block">Export JSON</a>
@@ -210,7 +213,7 @@ function openLesson(i){
   $('#app').innerHTML=`<p><button class="btn alt" onclick="go('grammar')">← Lessons</button></p><h1>${esc(l.title)}</h1>
    <div class="card"><h3>You will learn</h3><ul>${l.objectives.map(o=>`<li>${esc(o)}</li>`).join('')}</ul></div>
    <div class="card" style="margin-top:16px">${md(l.explanation)}</div><h2>Examples</h2>`+
-   l.examples.map(e=>`<div class="card" style="margin:10px 0;display:flex;gap:12px;align-items:center"><button class="btn alt" onclick="say(this.dataset.t)" data-t="${esc(e.ja)}" aria-label="Hear sentence">🔊</button><div><div class="jp" lang="ja" style="font-size:1.4rem">${esc(e.ja)}</div><small class="mut">${esc(e.ro)}</small><div>${esc(e.en)}</div></div></div>`).join('')+
+   l.examples.map(e=>`<div class="card" style="margin:10px 0;display:flex;gap:12px;align-items:center"><button class="btn alt" onclick="say(this.dataset.t)" data-t="${esc(e.ja)}" aria-label="Hear sentence">${SPK}</button><div><div class="jp" lang="ja" style="font-size:1.4rem">${esc(e.ja)}</div><small class="mut">${esc(e.ro)}</small><div>${esc(e.en)}</div></div></div>`).join('')+
    `<p><button class="btn" onclick="startQuiz(${i})">Take the quiz →</button></p>`;scrollTo(0,0);
 }
 function startQuiz(i){G={i,qs:shuf(LESSONS[i].exercises),n:0,ok:0};showQ()}
@@ -271,14 +274,14 @@ function show(){
     a.innerHTML=`${bar}<div class="card" style="text-align:center;margin-top:16px"><div class="mut">New ${c.s=='vocab'?'word':'character'}</div><div class="hero jp" lang="ja" style="${hs(c)}">${c.k}</div><div class="big">${c.r}</div>${c.ro?`<div class="mut">${c.ro}</div>`:''}
      <canvas id="pad" width="300" height="200" style="touch-action:none;max-width:100%;border:2px dashed var(--line);border-radius:16px;background:var(--card)" aria-label="Practice writing pad"></canvas>
      <div class="mut">Practice writing it · <button class="btn alt" style="padding:2px 12px" onclick="pad()">Clear</button></div>
-     <p><button class="btn alt" onclick="say('${c.k}')">🔊 Hear it</button> <button class="btn" id="go">Got it →</button></p></div>`;
+     <p><button class="btn alt" onclick="say('${c.k}')">Hear it</button> <button class="btn" id="go">Got it →</button></p></div>`;
     pad();$('#go').focus();$('#go').onclick=show;return;
   }
   const mode=R.i%2&&jaVoices().length?'listen':'read',chars=[...c.k],n=chars.length,vocab=c.s=='vocab',script=c.s=='kata'?'katakana':'hiragana';
   R.t=Date.now();R.done=false;R.mode=mode;R.pending=null;
   if(mode=='listen')say(c.k);
   const head=mode=='listen'
-    ?`<div class="mut">Listen, then draw ${vocab?'the word':'the character'} you hear</div><div class="hero" aria-hidden="true" style="font-size:3.5rem">🔊</div><button class="btn alt" onclick="say('${c.k}')">Play again</button>`
+    ?`<div class="mut">Listen, then draw ${vocab?'the word':'the character'} you hear</div><div style="margin:12px" aria-hidden="true">${SPK}</div><button class="btn alt" onclick="say('${c.k}')">Play again</button>`
     :vocab?`<div class="mut">Draw this word in kana</div><div class="big">${esc(c.r)}</div><button class="btn alt" id="hint" style="padding:4px 14px">Show reading</button> <span id="hintv" class="mut"></span>`
     :`<div class="mut">Draw the ${c.s=='vocab'?'':script} character for</div><div class="hero" style="font-size:min(22vw,5rem)">${esc(c.r)}</div>`;
   const w=n==1?'min(70vw,260px)':n<=4?`min(${Math.floor(84/n)}vw,150px)`:'max(56px,min(15vw,110px))';
@@ -358,7 +361,7 @@ function check(giveUp){
   R.done=true;R.pending={c,ok,mode:R.mode,ms:Date.now()-R.t};
   const css=getComputedStyle(document.documentElement);
   R.boxes.forEach((cv,j)=>{cv.classList.add(res[j]?'ok':'no');cv.setAttribute('aria-label',`Box ${j+1}: ${res[j]?'correct':'incorrect'}, should be ${chars[j]}`);
-    const x=cv.getContext('2d');x.save();x.globalCompositeOperation='destination-over';x.globalAlpha=.3;x.fillStyle=css.getPropertyValue(res[j]?'--mat':'--shu').trim()||'#888';
+    const x=cv.getContext('2d');x.save();x.globalCompositeOperation='destination-over';x.globalAlpha=.3;x.fillStyle=css.getPropertyValue(res[j]?'--mat':'--bad').trim()||'#888';
     x.font='700 220px '+REC.FONT;x.textAlign='center';x.textBaseline='middle';x.fillText(chars[j],150,160);x.restore()});
   $('#acts').hidden=true;
   const head=()=>`<b>${R.pending.ok?'正解! Correct':giveUp?'Here it is':'Not quite'}</b>: <span class="jp" lang="ja" style="font-size:1.4rem">${c.k}</span> = ${esc(c.r)}`;
@@ -382,8 +385,6 @@ addEventListener('keydown',e=>{
 });
 async function load(){Object.assign(S,await api('state'))}
 (async()=>{
-  for(let i=0;i<15;i++){const p=document.createElement('i');p.className='petal';
-    p.style.cssText=`left:${Math.random()*100}%;animation-duration:${14+Math.random()*14}s;animation-delay:-${Math.random()*20}s`;document.body.append(p)}
   try{await load();try{SETS=await api('content/vocab');ALL=[...KANA,...SETS.flatMap(f=>f.words.map(w=>({k:w.k,r:w.r,ro:w.ro,s:'vocab',t:f.level,g:'vocab-'+f.level.toLowerCase()})))]}catch{}try{LESSONS=(await api('content/grammar')).flatMap(f=>f.lessons)}catch{}await flush();go('home')}catch{$('#app').innerHTML='<div class="card"><h2>Can\'t reach the server</h2><p>Start it with <code>npm start</code> and refresh.</p></div>'}
 })();
 </script>
